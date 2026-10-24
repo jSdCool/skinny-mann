@@ -13,6 +13,9 @@ import java.util.Map;
 import java.awt.Desktop;
 import javax.swing.*;
 import java.util.function.Function;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import ddf.minim.*;
 
 
@@ -3923,22 +3926,27 @@ void disEngageHUDPosition() {
 }
 
 /**Used to handel any uncought errors in a way that allows users to report issues.<br>
-Displays a window containing error information including the stack trace, then closes the program when then window is closed.
+Displays a window containing error information including the stack trace, then closes the program when then window is closed.<br>
+Also creates a crash report file contings the stack trace and addional debug info.
 @param e the unhandled error
 */
 void handleError(Throwable e) {
   ArrayList<String> crashReport = new ArrayList<>();//crash report content
+  String stack = "";
   crashReport.add("Oh shit it crashed!");
   crashReport.add("");
   crashReport.add("Heres where it failed:");
-  crashReport.add(e.toString());
   System.err.println("an error occored but was intercepted");
   e.printStackTrace();
-  StackTraceElement[] elements = e.getStackTrace();
-  String stack="";
-  for (int ele=0; ele<elements.length; ele++) {//convert the stace trace elements in to a single string
-    stack+="    "+elements[ele].toString()+"\n";
-  }
+  ByteArrayOutputStream stackTraceOut = new ByteArrayOutputStream(); 
+  PrintStream stackTracePrintStream = new PrintStream(stackTraceOut);
+  e.printStackTrace(stackTracePrintStream);
+  stackTracePrintStream.flush();
+  try {
+    stack = stackTraceOut.toString(StandardCharsets.UTF_8.name());
+  } catch (Throwable ignored){}
+  stack = stack.replaceAll("\t","    ");
+  stackTracePrintStream.close();
   crashReport.add(stack);//add the stack trace to the crash report
   crashReport.add("");
   crashReport.add("");
