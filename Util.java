@@ -19,6 +19,10 @@ public class Util{
   */
   public static String rootPath;
   
+  /**The folder the data folder is in
+  */
+  public static String sketchPath;
+  
   /** Apply the given transformation to 4 verticies at the same time,
   the values of the input verticies will be modified by this function
   @param transform The transformation to apply
@@ -181,6 +185,12 @@ public class Util{
   @return the file loaded as a json array
   */
   public static JSONArray loadJSONArray(String filePath){
+    //if a sketch relative path was passed, convert it to an accurate absolute path
+    if(!new File(filePath).isAbsolute()){
+      File sketch = new File(sketchPath);
+      File absFile = new File(sketch,filePath);
+      filePath = absFile.getAbsolutePath();
+    }
     JSONArray outgoing;
     try {
       BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(filePath), StandardCharsets.UTF_8));

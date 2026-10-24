@@ -31,6 +31,8 @@ void settings() {//first function called
   } else {
     appdata=System.getenv("HOME");//set the appdata path to the current users home directory
   }
+  //set the sketch path for use outside of the main class
+  Util.sketchPath = sketchPath();
   try {
     println("attempting to load settings");
     //load settings
@@ -79,7 +81,7 @@ void setup() {//seccond function called
     initButtons();
     initText();
 
-    //initilize variables re;ated to the 3D sphere in the startup logo
+    //initilize variables related to the 3D sphere in the startup logo
     ptsW=100;
     ptsH=100;
     println("initilizing CBi sphere");
