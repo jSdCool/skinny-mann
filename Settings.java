@@ -119,6 +119,11 @@ public class Settings {
     fullScreenScreen = data.getInt("full_Screen_diplay");
     scale = data.getFloat("scale");
     frameRate = data.getInt("fps");
+    
+    //limit the max value of the horozontal scrolling lcoation
+    float aspectRatio = (float)resolutionHorozontal / resolutionVertical;
+    int hMax = (int)(aspectRatio * 720); // to get the real virtual edge of the screen, multiply the sapct ration by the virtual height of the screen. on 16:9 this should come out to 1280
+    scrollHorozontal = Math.min(scrollHorozontal, hMax/2-10);
   }
   /**Load the debug settings block from the settings file
   @param data The object with the settings data

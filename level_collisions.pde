@@ -1258,8 +1258,10 @@ void entityPhysics(Entity entity, Stage stage, ArrayList<Collider2D> stageHitBox
 
     if (movement instanceof PlayerMovementManager) {//if the entity is a player
       if (simulating||!levelCreator){
-        if (entity.getX()-camPos>(1280-settings.getScrollHorozontal())) {//move the camera if the player goes too close to the end of the screen
-          camPos=(int)(entity.getX()-(1280-settings.getScrollHorozontal()));
+        float aspectRatio = (float)settings.getResolutionHorozontal() / settings.getResolutionVertical();
+        int hMax = (int)(aspectRatio * 720); // to get the real virtual edge of the screen, multiply the sapct ration by the virtual height of the screen. on 16:9 this should come out to 1280
+        if (entity.getX()-camPos>(hMax-settings.getScrollHorozontal())) {//move the camera if the player goes too close to the end of the screen
+          camPos=(int)(entity.getX()-(hMax-settings.getScrollHorozontal()));
         }
 
         if (entity.getX()-camPos<settings.getScrollHorozontal()&&camPos>0) {//move the camera if the player goes too close to the end of the screen
