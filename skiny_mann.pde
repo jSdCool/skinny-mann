@@ -2842,7 +2842,11 @@ void loadLevel(String path) {
   soundHandler.dumpLS();//unload any sounds from the prevous level and let them be garbage collected
   try {
     reachedEnd=false;
+    if(!new File(path).isAbsolute()){
+      path = sketchPath()+"/"+path;
+    }
     Util.rootPath=path;//load the level
+    System.out.println(path);
     JSONArray mainIndex=loadJSONArray(Util.rootPath+"/index.json");
     LevelLoadContext context = new LevelLoadContext((auth)-> author = auth, (index) -> currentStageIndex = index,players, (pos) -> {respawnX = (int)pos.x; respawnY = (int)pos.y;},(index)->respawnStage=index, (version) -> gameVersionCompatibilityCheck(version),g,Scale,(numCoins)->{
         coins = new ArrayList<>();
