@@ -74,7 +74,7 @@ public class CheckPoint extends StageComponent {
     Collider2D playerBox=context.get2DPlayerHitbox();
     boolean po=false;
     if (CollisionDetection.collide2D(playerBox,new Collider2D(new PVector[]{new PVector(x-3,y-60),new PVector(x+3,y-60),new PVector(x+3,y),new PVector(x-3,y)}))) {
-      context.setRespawnPosition(x,y,0);
+      context.setRespawnPosition(x,y,z);
       context.setRespawnStage(context.getCurrentStageIndex());
       po=true;
       context.setCheckpointIn3D(false);
