@@ -86,7 +86,7 @@ boolean player1_moving_left = false;
 //=================== DEV MODE HERE =================
 /**If developer debugging and shortcuts should be enabled (false in release builds)
 */
-boolean dev_mode = true;
+boolean dev_mode = false;
 /**If the player is holding down the SPACE bar
 */
 boolean player1_jumping = false;

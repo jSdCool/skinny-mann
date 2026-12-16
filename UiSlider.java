@@ -108,7 +108,7 @@ public class UiSlider {
       if (round>0) {
         value=Math.round(value*(1/round))*round;
       }
-      value=Math.min(Math.max(value, minVal), maxVal);//make shure that value is allways inside of the upper and lower boundss
+      value=Math.min(Math.max(value, minVal), maxVal);//make shure that value is allways inside of the upper and lower bounds
       this.value=value;
     }
   }
@@ -125,7 +125,7 @@ public class UiSlider {
   @return this
   */
   public UiSlider setValue(float v) {
-    value=v;
+    value=Math.min(Math.max(v, minVal), maxVal);//make shure that value is allways inside of the upper and lower bounds
     return this;
   }
   
