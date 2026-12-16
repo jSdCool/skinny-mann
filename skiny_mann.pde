@@ -67,6 +67,8 @@ void setup() {//seccond function called
     }else{
       Scale = settings.getScale();//if not in fullscreen then load the scale from settings
     }
+    windowTitle("Skinny Mann");
+    
     //cretae the Ui frame
     ui=new UiFrame(g, 1280, 720);
     
