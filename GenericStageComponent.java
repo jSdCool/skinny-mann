@@ -9,14 +9,14 @@ class GenericStageComponent extends StageComponent {
   public static final Identifier ID = new Identifier("GenericStageComposnent");
 
   /**Not much gogin on here
-  @param render not particluarly useful
+  @param context not particluarly useful
   */
   @Override
   public void draw(StageComponentRenderContext context){
     
   }
   /**Not particularly useful here
-  @param render Not rendering anything here
+  @param context Not rendering anything here
   */
   @Override
   public void draw3D(StageComponentRenderContext context){

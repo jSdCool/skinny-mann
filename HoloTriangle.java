@@ -105,7 +105,7 @@ public class HoloTriangle extends StageComponent implements Rotatable,Resizeable
   }
   /**Render the 2D representation of this component.<br>
   NOTE: this method may be called more then once per frame
-  @param render The surface to draw to
+  @param context The the context for the render
   */
   @Override
   public void draw(StageComponentRenderContext context) {
@@ -144,7 +144,7 @@ public class HoloTriangle extends StageComponent implements Rotatable,Resizeable
   }
   /**Render the 3D representation of this component.<br>
   NOTE: this method may be called more then once per frame
-  @param render The surface to draw to
+  @param context The the context for the render
   */
   @Override
   public void draw3D(StageComponentRenderContext context) {

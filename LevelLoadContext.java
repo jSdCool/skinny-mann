@@ -70,7 +70,7 @@ public class LevelLoadContext implements ContextBase{
   private DynamicModifier<Boolean> set3DMode;
   
   /**Get the currently set author
-  @param bewAuthor The name of the author
+  @param newAuthor The name of the author
   */
   public void setAuthor(String newAuthor){
     author.set(newAuthor);

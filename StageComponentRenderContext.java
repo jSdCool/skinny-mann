@@ -156,7 +156,7 @@ public class StageComponentRenderContext implements ContextBase{
   /**Function that sets the display text in the main class
   */
   private DynamicModifier<String> displayTextSetter;
-  /**Function that sets the main classes display untill varibale to <imput time> from now
+  /**Function that sets the main classes display untill varibale to \<imput time\> from now
   */
   private DynamicModifier<Integer> displayTextTimeupdate;
   /**The value of the use input (E PRESSED)
