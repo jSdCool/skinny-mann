@@ -117,17 +117,18 @@ void stageLevelDraw() {
     noStroke();//turn the outline off again
     
     for (int i=0; i<stage.entities.size(); i++) {//render all the Entites on this stage
-      if (!stage.entities.get(i).isDead())//if this entity is not dead
-      if(selectIndex == -2 && selectedEntityIndex == i){
-        strokeWeight(2);
-        stroke(255,255,0);
-      } else if (selectedIndex == -2 && selectedEntityIndex == i) {//if the current element is the element that has been selected
-        stroke(#0A03FF);//give that element a yellow border
-        strokeWeight(2);
-      } else {
-        noStroke();
-      }
+      if (!stage.entities.get(i).isDead()) {//if this entity is not dead
+        if(selectIndex == -2 && selectedEntityIndex == i){
+          strokeWeight(2);
+          stroke(255,255,0);
+        } else if (selectedIndex == -2 && selectedEntityIndex == i) {//if the current element is the element that has been selected
+          stroke(#0A03FF);//give that element a yellow border
+          strokeWeight(2);
+        } else {
+          noStroke();
+        }
         stage.entities.get(i).draw(this, g);//render the entity
+      }
     }
     players[currentPlayer].in3D=false;//set this player to be in 2D mode
     if (clients.size()>0){//if anyone is connected / you are connected to someone

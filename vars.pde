@@ -1239,9 +1239,6 @@ UiText coinCountText;
 /**Paused screen title
 */
 UiText pa_title;
-/**Startup logo games text
-*/
-UiText logoText;
 /**Update screen title
 */
 UiText up_title;

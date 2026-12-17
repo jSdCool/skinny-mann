@@ -81,13 +81,19 @@ void drawlogo(boolean controllCamera, boolean setBackground) {
     startupMillisTimer = 0;
   }
   
+  float ratio = (float)width/height;
+    ratio = 1.7777777778 / ratio;
+  
   if (logorx<0) { //if the logo has not rotated all the way yet
     logorx+=(startupMillisTimer/1000.0)*25;//increase its rotation by an ammount based on how long it took to render the last frame
   } else {
     //if the logo has rotated all the way
     fill(#03FA0C);
     
-    logoText.draw();//draw the text under the logo
+    textSize(100);
+    textAlign(CENTER,CENTER);
+    //draw the text under the logo
+    text("GAMES",width/2,height/2+300*ratio);
     //it might be a good idea to check and make sure this scales properly
     start_wate+=startupMillisTimer/1000.0; // add to the logo waiting timer, usually there is no loading gogin on so we just wait to make thing more interesting
   }

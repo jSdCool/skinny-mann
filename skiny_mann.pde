@@ -5058,7 +5058,6 @@ void initText() {
   tut_toClose = new UiText(ui, "press ESC to close", 640, 698.4, 25, CENTER, CENTER);
   coinCountText = new UiText(ui, "coins: ", 0, 0, 50, LEFT, TOP);
   pa_title = new UiText(ui, "GAME PAUSED", 640, 100, 100, CENTER, BOTTOM);
-  logoText = new UiText(ui, "GAMES", 640, 600, 100, CENTER, CENTER);
   up_title = new UiText(ui, "UPDATE!!!", 640, 102.857, 50, CENTER, BASELINE);
   up_info = new UiText(ui, "A new version of this game has been released!!!", 640, 120, 20, CENTER, BASELINE);
   up_wait = new UiText(ui, "please wait", 640, 102.857, 50, CENTER, BASELINE);
